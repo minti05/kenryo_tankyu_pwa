@@ -160,11 +160,17 @@ export function searchRank(title: string, q: SearchQuery): number {
         : 2;
 }
 
-/** Same ordering as title_candidates; used by bounded, fully loaded collections. */
+/** Quality leads; favorites provide a logarithmic boost. Thousandths match the SQL cursor rank. */
+export function recommendationValue(score = 0, favorites = 0): number {
+  return Math.round(Math.max(0, Math.min(100, score)) *
+    (1 + Math.log2(1 + Math.max(0, Math.min(2_147_483_647, favorites))) / 10) * 1000);
+}
+
+/** Same ordering as title_candidates; the legacy sort=likes value now means recommendations. */
 export function sortSearchWorks<T extends import('./discovery.generated').SearchWorkDto>(works: readonly T[], q: SearchQuery): T[] {
   const priority = (w: T) => (w.awardType ? 0 : 2) + (w.course === 'tankyu' ? 0 : 1);
   return [...works].sort((a,b) => {
-    const rank = q.sort === 'likes' ? (b.favoriteCount ?? 0) - (a.favoriteCount ?? 0)
+    const rank = q.sort === 'likes' ? recommendationValue(b.ratingScore, b.favoriteCount) - recommendationValue(a.ratingScore, a.favoriteCount)
       : q.sort === 'oldest' ? a.enterYear - b.enterYear
       : searchRank(a.title,q) - searchRank(b.title,q);
     return rank || (q.sort === 'newest' ? 0 : priority(a)-priority(b)) || b.documentID.localeCompare(a.documentID);

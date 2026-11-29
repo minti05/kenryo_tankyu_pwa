@@ -1,6 +1,6 @@
 import { CATEGORY_CATALOG } from '../../contracts/catalog.generated';
 export const SORT_OPTIONS = [
-  ['likes', 'お気に入りが多い順'],
+  ['likes', 'おすすめ順'],
   ['relevance', '一致するタイトルから'],
   ['newest', '新しい順'],
   ['oldest', '古い順'],

@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 const first = {
   contractVersion: '1',
+  ratingScore: 80,
   documentID: '24000010',
   title: '架空の水の探究',
   author: '架空班',
@@ -1673,3 +1674,54 @@ test('全14カテゴリは主分類と副分類で同じ背景色を使う', asy
     );
   }
 });
+
+for (const width of [390, 1440]) {
+  test(`おすすめ順は高評価の作品をお気に入り0件でも上位に表示する: ${width}px`, async ({
+    page,
+  }, testInfo) => {
+    await page.setViewportSize({ width, height: 900 });
+    await fixture(page);
+    await page.route('**/api/awards/collection', (route) =>
+      route.fulfill({
+        json: {
+          version: '1',
+          nextCursor: null,
+          items: [
+            {
+              ...first,
+              title: '比較用の作品',
+              awardType: 1,
+              ratingScore: 50,
+              favoriteCount: 10,
+              isFavorite: false,
+              favoriteRevision: 0,
+            },
+            {
+              ...second,
+              title: '高評価で新しい作品',
+              awardType: 1,
+              ratingScore: 90,
+              favoriteCount: 0,
+              isFavorite: false,
+              favoriteRevision: 0,
+            },
+          ],
+        },
+      }),
+    );
+    await page.goto('/tests/discovery-harness.html?entry=/awards');
+    await expect(page.locator('select[aria-label="並び順"] option:checked')).toHaveText(
+      'おすすめ順',
+    );
+    await expect(
+      page
+        .locator('article')
+        .first()
+        .getByRole('link', { name: '高評価で新しい作品の詳細', exact: true }),
+    ).toBeVisible();
+    await page.screenshot({
+      path: testInfo.outputPath(`recommended-${width}.png`),
+      fullPage: true,
+    });
+  });
+}

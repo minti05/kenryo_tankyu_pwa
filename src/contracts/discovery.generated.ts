@@ -1,5 +1,6 @@
 // Generated public contract. Update through its owner; do not edit by hand.
 export interface SearchWorkDto {
+  ratingScore?: number;
   favoriteCount?: number;
   isFavorite?: boolean;
   favoriteRevision?: number;
