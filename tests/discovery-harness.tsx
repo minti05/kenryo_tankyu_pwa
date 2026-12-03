@@ -1,5 +1,6 @@
 import LegalPage from '../src/pages/LegalPage';
 import ContactPage from '../src/pages/ContactPage';
+import DeveloperPage from '../src/pages/DeveloperPage';
 import NaturalSearchPage from '../src/features/discovery/NaturalSearchPage';
 import AwardsPage from '../src/features/discovery/AwardsPage';
 import { DisplayProvider } from '../src/features/auth/DisplayProvider';
@@ -69,6 +70,7 @@ createRoot(document.getElementById('root')!).render(
                 <Route path="privacy" element={<LegalPage kind="privacy" />} />
                 <Route path="terms" element={<LegalPage kind="terms" />} />
                 <Route path="contact" element={<ContactPage />} />
+                <Route path="developer" element={<DeveloperPage />} />
                 <Route
                   path="test-update"
                   element={

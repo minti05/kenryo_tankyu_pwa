@@ -3,7 +3,7 @@ import { StartupScreen } from '../../components/StartupScreen';
 import { DisplaySettings } from './DisplaySettings';
 import { useDisplayIdentity } from './display-context';
 import { schoolGrade } from '../../contracts/access.generated';
-import { Moon, LogOut, History, ChevronRight } from 'lucide-react';
+import { Moon, LogOut, History, ChevronRight, UserRound } from 'lucide-react';
 import { PushSettings } from '../notifications/PushSettings';
 import { useTheme } from '../../lib/theme';
 import './settings.css';
@@ -68,6 +68,11 @@ export default function AccountPage() {
       </section>
       <section className="settings-group settings-links" aria-label="サポート">
         <PolicyLinks settings />
+        <Link className="setting-row" to="/developer">
+          <UserRound size={21} />
+          <span>開発者をのぞく</span>
+          <ChevronRight size={16} />
+        </Link>
       </section>
       <section className="settings-group" aria-label="アカウントの管理">
         <button className="setting-row setting-action" onClick={() => void logout()}>

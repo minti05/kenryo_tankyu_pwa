@@ -126,6 +126,12 @@ export default defineConfig(({ command, mode }) => {
             }),
           ],
           globPatterns: ['**/*.{js,css,html,png,svg,webmanifest}'],
+          additionalManifestEntries: [
+            {
+              url: '/media/developer-aoi-goto.jpg',
+              revision: 'ee00c69bc1f63dc7a486b048c8a157bb745895e366b16e11659994e47eb3744e',
+            },
+          ],
           globIgnores: [
             '**/pdf-runtime-*.js',
             '**/pdf.worker*',

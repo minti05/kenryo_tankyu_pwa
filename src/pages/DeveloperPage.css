@@ -1,0 +1,98 @@
+.developer-card {
+  padding: 24px 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.creator-profile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.creator-portrait {
+  position: relative;
+  flex-shrink: 0;
+  width: 80px;
+  height: 80px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--canvas);
+}
+.creator-portrait img {
+  position: absolute;
+  width: 240%;
+  max-width: none;
+  height: auto;
+  left: 50%;
+  top: 50%;
+  transform: translate(-61.5%, -59%);
+}
+.creator-role,
+.creator-year {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.creator-name {
+  margin: 4px 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.creator-message {
+  margin: 20px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.9;
+}
+.creator-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+.creator-contacts a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 0.8125rem;
+  text-decoration: none;
+}
+.creator-contacts a:hover {
+  background: var(--canvas);
+}
+.creator-contacts svg {
+  flex-shrink: 0;
+}
+.creator-snackbar {
+  position: fixed;
+  z-index: 120;
+  left: 50%;
+  bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 40px);
+  padding: 12px 18px;
+  border-radius: 10px;
+  color: var(--surface);
+  background: var(--text);
+  box-shadow: 0 4px 18px #0002;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1000px) {
+  .creator-snackbar {
+    bottom: 24px;
+  }
+}
+@media (max-width: 600px) {
+  .developer-card {
+    padding: 24px 16px;
+  }
+}
