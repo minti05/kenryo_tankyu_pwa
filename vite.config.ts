@@ -130,6 +130,7 @@ export default defineConfig(({ command, mode }) => {
             {
               url: '/media/developer-aoi-goto.jpg',
               revision: 'ee00c69bc1f63dc7a486b048c8a157bb745895e366b16e11659994e47eb3744e',
+              integrity: 'sha256-7gDGm8H2PcekhrBIyKFXu3RYleNmsW4RZZmU5H6zdE4=',
             },
           ],
           globIgnores: [
