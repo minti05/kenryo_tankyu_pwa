@@ -10,6 +10,7 @@ import WelcomePage from '../pages/WelcomePage';
 import { AuthProvider } from '../features/auth/AuthProvider';
 const LegalPage = lazy(() => import('../pages/LegalPage'));
 const ContactPage = lazy(() => import('../pages/ContactPage'));
+const DeveloperPage = lazy(() => import('../pages/DeveloperPage'));
 const HomePage = lazy(() => import('../pages/HomePage'));
 const NotificationsPage = lazy(() => import('../features/notifications/NotificationsPage'));
 const LibraryPage = lazy(() => import('../features/library/LibraryPage'));
@@ -71,6 +72,7 @@ export default function App() {
                     <Route path="privacy" element={<LegalPage kind="privacy" />} />
                     <Route path="terms" element={<LegalPage kind="terms" />} />
                     <Route path="contact" element={<ContactPage />} />
+                    <Route path="developer" element={<DeveloperPage />} />
                     <Route path="welcome" element={<WelcomePage />} />
                     <Route
                       path="home"

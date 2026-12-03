@@ -41,6 +41,22 @@ registerRoute(
     /^\/assets\/[a-zA-Z0-9._-]+-[a-zA-Z0-9_-]{8,}\.(js|css)$/.test(url.pathname),
   ({ request }) => shell.asset(request),
 );
+// Public portraits are cached separately so image availability never blocks app updates.
+registerRoute(
+  ({ request, url }) =>
+    request.method === 'GET' &&
+    url.origin === self.location.origin &&
+    url.pathname === '/media/developer-aoi-goto.jpg',
+  async ({ request }) => {
+    const cache = await caches.open('tankyu-public-media-v1');
+    const cached = await cache.match(request);
+    if (cached) return cached;
+    const response = await fetch(request);
+    if (response.ok && response.headers.get('Content-Type')?.startsWith('image/jpeg'))
+      await cache.put(request, response.clone());
+    return response;
+  },
+);
 registerRoute(new PrecacheRoute(shell.controller));
 self.addEventListener('message', (event) => {
   if (event.data?.type === 'PREPARE_PDF_ASSETS')
