@@ -96,3 +96,10 @@
     padding: 24px 16px;
   }
 }
+
+.developer-card + .developer-card {
+  margin-top: 24px;
+}
+.creator-portrait-taguchi img {
+  transform: translate(-34%, -23%);
+}

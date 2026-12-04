@@ -46,7 +46,7 @@ registerRoute(
   ({ request, url }) =>
     request.method === 'GET' &&
     url.origin === self.location.origin &&
-    url.pathname === '/media/developer-aoi-goto.jpg',
+    ['/media/developer-aoi-goto.jpg', '/media/developer-issei-taguchi.jpg'].includes(url.pathname),
   async ({ request }) => {
     const cache = await caches.open('tankyu-public-media-v1');
     const cached = await cache.match(request);
