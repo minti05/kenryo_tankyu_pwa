@@ -24,9 +24,9 @@ const creators = [
   {
     name: '田口壱星',
     role: '副代表',
-    photo: '/media/developer-issei-taguchi.jpg',
-    photoWidth: 683,
-    photoHeight: 1024,
+    photo: '/media/developer-issei-taguchi-crab.jpg',
+    photoWidth: 734,
+    photoHeight: 734,
     portraitClass: ' creator-portrait-taguchi',
     instagram: 'https://www.instagram.com/tagu_chi4510471',
     email: 'taguchi4510471@gmail.com',
