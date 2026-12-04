@@ -96,3 +96,15 @@
     padding: 24px 16px;
   }
 }
+
+.developer-card + .developer-card {
+  margin-top: 24px;
+}
+.creator-portrait-taguchi img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  left: 0;
+  top: 0;
+  transform: none;
+}
